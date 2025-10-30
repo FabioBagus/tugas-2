@@ -1,0 +1,104 @@
+---
+title: "Tugas2 visual "
+author: "Fabio Bagus Ardi Wicaksono-RPL-A320240015-Institut Teknologi Statistika dan Bisnis Muhammadiyah Semarang"
+date: "`r Sys.Date()`"
+output: 
+  html_document:
+    theme: flatly
+    higlight: zenburn
+    toc: true
+    toc_float:
+      collapsed: true
+    df_print: paged
+---
+
+```{=html}
+<style>
+body{
+text-align: justify}
+</style>
+```
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Data Kebahagiaan di Indonesia
+
+```{r}
+library(readxl)
+library(ggplot2)
+index_kebahagiaan_provinsi <- read_excel("index_kebahagiaan_provinsi.xlsx", sheet = "Sheet1")
+head(index_kebahagiaan_provinsi)
+colnames(index_kebahagiaan_provinsi)
+```
+
+## Grafik Bar Chart
+
+```{r }
+library(readxl)
+library(ggplot2)
+library(dplyr)
+index_kebahagiaan_provinsi <- index_kebahagiaan_provinsi %>%
+  mutate(Provinsi = reorder(Provinsi, `Rank 2021`))
+
+ggplot(index_kebahagiaan_provinsi, aes(x = Provinsi, y = `Rank 2021`, fill = `Rank 2021`)) +
+  geom_col(width = 0.7, show.legend = FALSE) +
+  coord_flip() +
+  scale_fill_gradient(low = "#87CEEB", high = "#FF0000") +
+  labs(
+    title = "Indeks Kebahagiaan Berdasarkan Rank 2021",
+    subtitle = "Tingkat kebahagiaan di Indonesia",
+    x = "Provinsi",
+    y = "Peringkat Kebahagiaan 2021",
+    caption = "Sumber: Badan Pusat Statistik (BPS)"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    plot.title = element_text(face = "bold", size = 16, hjust = 0.5),
+    plot.subtitle = element_text(size = 11, hjust = 0.5, color = "gray40"),
+    axis.text.y = element_text(size = 9),
+    panel.grid.major.y = element_blank(),
+    panel.grid.minor = element_blank()
+  )
+```
+
+*Semakin pendek bar → peringkat lebih rendah → provinsi lebih bahagia.
+
+*Semakin panjang bar → peringkat lebih tinggi → provinsi kurang bahagia.
+
+*Warna bar gradasi biru (muda = bahagia, tua = kurang bahagia).
+
+## Grafik Point Chart
+
+```{r}
+library(readxl)
+library(ggplot2)
+library(dplyr)
+index_kebahagiaan_provinsi <- index_kebahagiaan_provinsi %>%
+  mutate(Provinsi = reorder(Provinsi, `Rank 2021`))
+
+ggplot(index_kebahagiaan_provinsi, aes(x = `Rank 2021`, y = Provinsi, color = `Rank 2021`)) +
+  geom_point(size = 4, alpha = 0.8) +
+  scale_color_gradient(low = "#87CEEB", high = "#FF0000") +
+  labs(
+    title = "Indeks Kebahagiaan Berdasarkan Rank 2021",
+    subtitle = "Visualisasi peringkat kebahagiaan di setiap provinsi",
+    x = "Peringkat Kebahagiaan 2021",
+    y = "Provinsi",
+    caption = "Sumber: Badan Pusat Statistik (BPS)"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    plot.title = element_text(face = "bold", size = 16, hjust = 0.5),
+    plot.subtitle = element_text(size = 11, hjust = 0.5, color = "gray40"),
+    axis.text.y = element_text(size = 9),
+    panel.grid.major.y = element_blank(),
+    panel.grid.minor = element_blank(),
+    legend.position = "none"
+  )
+```
+
+*Titik paling kiri = provinsi paling bahagia (peringkat rendah)
+
+*Titik paling kanan = provinsi yang kurang bahagia (peringkat tinggi)
